@@ -1,0 +1,45 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: webhook_postgres
+    environment:
+      POSTGRES_USER: webhook
+      POSTGRES_PASSWORD: webhook
+      POSTGRES_DB: webhook_db
+    ports:
+      - "5555:5432"
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin_container
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: adminpassword
+    ports:
+      - "8080:80"
+    depends_on:
+      - postgres
+  receiver-service:
+    # ADDED: Integrated your receiver FastAPI microservice.
+    build:
+      context: .
+      dockerfile: ./src/apps/receiver_service/Dockerfile
+    container_name: receiver_service
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+  producer-service:
+    # ADDED: Integrated your producer microservice.
+    build:
+      context: .
+      dockerfile: ./src/apps/provider_service/Dockerfile
+    container_name: provider_service
+    ports:
+      - "9000:9000"
+    depends_on:
+      - receiver-service

@@ -1,0 +1,34 @@
+# --- Python & Dependency Managers ---
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.python-version
+poetry.lock
+
+# --- Virtual Environments ---
+.venv/
+ENV/
+env/
+venv/
+
+# --- IDEs & Editors ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- Environment Configuration & Secrets ---
+# Keep your credentials out of git!
+.env
+.env.*
+!.env.example
+
+# --- Docker & Persistent Volumes ---
+# Ignores local Docker data volumes if mounted to local paths
+.docker/
+postgres_data/
+
+# --- Operating System Files ---
+.DS_Store
+Thumbs.db
